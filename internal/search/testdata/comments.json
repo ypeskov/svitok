@@ -1,0 +1,135 @@
+[
+  {
+    "name": "inline comments",
+    "text": "a %%one%% b %%two%%",
+    "comments": [
+      "%%one%%",
+      "%%two%%"
+    ]
+  },
+  {
+    "name": "block comment with a fence inside",
+    "text": "x\n%%\nline\n```\ncode\n```\n%%\ny",
+    "comments": [
+      "%%\nline\n```\ncode\n```\n%%"
+    ]
+  },
+  {
+    "name": "inline comment across lines",
+    "text": "a %%starts here\nand ends%% b",
+    "comments": [
+      "%%starts here\nand ends%%"
+    ]
+  },
+  {
+    "name": "the first %% closes, even in a fence inside; then the next fence line opens real code",
+    "text": "%%\n```\n%% inside\n```\n%%",
+    "comments": [
+      "%%\n```\n%%"
+    ]
+  },
+  {
+    "name": "unclosed block runs to the end",
+    "text": "keep\n%%\nhidden\n- [ ] task",
+    "comments": [
+      "%%\nhidden\n- [ ] task"
+    ]
+  },
+  {
+    "name": "unclosed inline runs to the end",
+    "text": "a %% b\n\nc",
+    "comments": [
+      "%% b\n\nc"
+    ]
+  },
+  {
+    "name": "not in inline code or after a backslash",
+    "text": "`%%` and ``a %% b`` and \\%%",
+    "comments": []
+  },
+  {
+    "name": "not in fences of either kind, longer closing fence",
+    "text": "```\n%%\n```\n~~~~\n%%\n~~~\n%%\n~~~~\n",
+    "comments": []
+  },
+  {
+    "name": "not in a fence inside a quote",
+    "text": "> ```\n> %%\n> ```\n",
+    "comments": []
+  },
+  {
+    "name": "a fence line with backticks in its info string is not a fence",
+    "text": "``` a`b\n%%c%%",
+    "comments": [
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "not in frontmatter",
+    "text": "---\nnote: 50%%\n---\nbody",
+    "comments": []
+  },
+  {
+    "name": "after frontmatter",
+    "text": "---\nnote: 50%%\n---\nbody %%c%%",
+    "comments": [
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "an unmatched backtick is text",
+    "text": "a ` b %%c%% d",
+    "comments": [
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "the rest of a line where a comment ended is scanned",
+    "text": "%%a\nb%% `%%` %%c%%",
+    "comments": [
+      "%%a\nb%%",
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "no fence in the middle of a line where a comment ended",
+    "text": "%%a\nb%%```\n%%c%%",
+    "comments": [
+      "%%a\nb%%",
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "CRLF",
+    "text": "a\r\n%%\r\nx\r\n%%\r\nb",
+    "comments": [
+      "%%\r\nx\r\n%%"
+    ]
+  },
+  {
+    "name": "CRLF fence",
+    "text": "```\r\n%%\r\n```\r\n%%c%%",
+    "comments": [
+      "%%c%%"
+    ]
+  },
+  {
+    "name": "Cyrillic around",
+    "text": "Меню %%данные%% ещё",
+    "comments": [
+      "%%данные%%"
+    ]
+  },
+  {
+    "name": "no comments",
+    "text": "50% off, 100 %",
+    "comments": []
+  },
+  {
+    "name": "lone marker at the end",
+    "text": "text %%",
+    "comments": [
+      "%%"
+    ]
+  }
+]

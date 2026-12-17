@@ -1,0 +1,792 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+:root {
+  --text-width: 52rem;
+  /* Size of the note text (reading view and editor), set per device in
+     the sidebar; see applyTextSize in store.ts. */
+  --text-scale: 1;
+  /* Width of the sidebar on wide screens, dragged by its edge and kept per
+     device; see applySidebarWidth in store.ts. */
+  --sidebar-width: 288px;
+  --bg: #ffffff;
+  --panel: #f6f6f4;
+  --fg: #1f2328;
+  --muted: #667085;
+  --line: #e2e2de;
+  --hover: #ebebe7;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --accent-soft: #eceafd;
+  --danger: #c62828;
+  --warn: #8a5a00;
+  --warn-soft: #fff4d6;
+  --ok: #1a7f4b;
+  --code-bg: #f1f1ee;
+  --mark: #fff3a3;
+  --add: #d9f5e0;
+  --del: #fde2e2;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1b1c1f;
+    --panel: #232428;
+    --fg: #e3e4e8;
+    --muted: #9aa0ab;
+    --line: #34363c;
+    --hover: #2e3036;
+    --accent: #9d97ff;
+    --accent-fg: #14141a;
+    --accent-soft: #2d2b4a;
+    --danger: #ff8a80;
+    --warn: #f2c66d;
+    --warn-soft: #3b3220;
+    --ok: #6fd39b;
+    --code-bg: #2a2b30;
+    --mark: #5c5320;
+    --add: #1f3d2a;
+    --del: #4a2526;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #1b1c1f;
+  --panel: #232428;
+  --fg: #e3e4e8;
+  --muted: #9aa0ab;
+  --line: #34363c;
+  --hover: #2e3036;
+  --accent: #9d97ff;
+  --accent-fg: #14141a;
+  --accent-soft: #2d2b4a;
+  --danger: #ff8a80;
+  --warn: #f2c66d;
+  --warn-soft: #3b3220;
+  --ok: #6fd39b;
+  --code-bg: #2a2b30;
+  --mark: #5c5320;
+  --add: #1f3d2a;
+  --del: #4a2526;
+  color-scheme: dark;
+}
+
+:root[data-width='full'] {
+  --text-width: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* iOS zooms the page when a focused field has text smaller than 16px. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--bg);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  filter: brightness(1.08);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--fg);
+}
+}
+
+/* --- editor ----------------------------------------------------------- */
+
+.cm-editor {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: calc(16px * var(--text-scale));
+}
+/* iOS zooms the page when the focused text is smaller than 16px, so on
+   touch screens the editor does not go below that. */
+@media (pointer: coarse) {
+  .cm-editor {
+    font-size: max(16px, calc(16px * var(--text-scale)));
+  }
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-editor .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  overflow: auto;
+}
+.cm-editor .cm-content {
+  padding: 1rem 0 40vh;
+  max-width: var(--text-width);
+  margin: 0 auto;
+  caret-color: var(--fg);
+}
+.cm-editor .cm-line {
+  padding: 0 1rem;
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--fg);
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor ::selection {
+  background: var(--accent-soft) !important;
+}
+.cm-editor .cm-panels {
+  background: var(--panel);
+  color: var(--fg);
+  border-color: var(--line);
+}
+.cm-editor .cm-panel input,
+.cm-editor .cm-panel button {
+  font-size: 14px;
+}
+.cm-editor .cm-textfield,
+.cm-editor .cm-button {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  background-image: none;
+  border-radius: 0.3rem;
+}
+.cm-editor .cm-searchMatch {
+  background: var(--mark);
+}
+.cm-editor .cm-placeholder {
+  color: var(--muted);
+}
+.cm-editor .cm-changedLine {
+  background: var(--add) !important;
+}
+.cm-editor .cm-changedText {
+  background: color-mix(in srgb, var(--ok) 30%, transparent) !important;
+}
+.cm-editor .cm-deletedChunk {
+  background: var(--del) !important;
+  padding-left: 1rem !important;
+}
+.cm-editor .cm-deletedChunk .cm-deletedText,
+.cm-editor .cm-deletedChunk del {
+  background: color-mix(in srgb, var(--danger) 25%, transparent) !important;
+  text-decoration: none;
+}
+.cm-editor .cm-chunkButtons {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  padding: 0.25rem 0.5rem;
+  position: static !important;
+}
+.cm-editor .cm-deletedChunk button.chunk-btn {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  margin: 0;
+  border-radius: 0.4rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+.cm-editor .cm-deletedChunk button.chunk-btn:hover {
+  background: var(--hover);
+}
+
+/* %%comments%%: shown while editing, dimmed; the reading view hides them. */
+.cm-editor .cm-comment,
+.cm-editor .cm-comment * {
+  color: var(--muted) !important;
+  opacity: 0.75;
+}
+
+/* Live preview: a note being edited looks like the note being read. */
+.cm-editor.cm-live .cm-scroller {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+.cm-live .cm-lp-code,
+.cm-live .cm-lp-codeblock,
+.cm-live .cm-lp-frontmatter {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.cm-live .cm-lp-code {
+  background: var(--code-bg);
+  border-radius: 0.3em;
+  padding: 0.1em 0.25em;
+}
+.cm-live .cm-line.cm-lp-codeblock {
+  background: var(--code-bg);
+}
+.cm-live .cm-line.cm-lp-frontmatter {
+  color: var(--muted);
+}
+.cm-live .cm-line.cm-lp-quote {
+  border-left: 3px solid var(--line);
+  margin-left: 1rem;
+  padding-left: 0.8rem;
+  color: var(--muted);
+}
+.cm-live .cm-line.cm-lp-done {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.cm-live .cm-lp-bullet {
+  color: var(--muted);
+  padding-right: 0.15em;
+}
+.cm-live .cm-lp-task {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.35em 0 0;
+  vertical-align: -0.12em;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.cm-live .cm-lp-hr {
+  display: inline-block;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.cm-live .cm-lp-wikilink {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0.25em;
+  padding: 0.05em 0.2em;
+  cursor: pointer;
+}
+.cm-live .cm-lp-wikilink.cm-lp-unresolved {
+  color: var(--muted);
+  background: transparent;
+  border-bottom: 1px dashed var(--muted);
+  border-radius: 0;
+}
+.cm-live .cm-lp-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  cursor: pointer;
+}
+
+/* --- rendered note ---------------------------------------------------- */
+
+.md {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+  font-size: calc(1rem * var(--text-scale));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  container: note / inline-size;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.6em 0 0.6em;
+}
+.md h1 {
+  font-size: calc(1.7rem * var(--text-scale));
+}
+.md h2 {
+  font-size: calc(1.4rem * var(--text-scale));
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--line);
+}
+.md h3 {
+  font-size: calc(1.18rem * var(--text-scale));
+}
+.md h4,
+.md h5,
+.md h6 {
+  font-size: calc(1rem * var(--text-scale));
+}
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md table,
+.md blockquote,
+.md details {
+  margin: 0 0 1em;
+}
+.md ul,
+.md ol {
+  padding-left: 1.6em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li > ul,
+.md li > ol {
+  margin-bottom: 0;
+}
+.md li.task-item {
+  list-style: none;
+  position: relative;
+}
+.md li.task-item > input.task {
+  position: absolute;
+  left: -1.55em;
+  top: 0.28em;
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.md li.task-done {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.md li.task-done li:not(.task-done) {
+  color: var(--fg);
+  text-decoration: none;
+}
+/* The row that stands for the checked items of a list (lib/taskFold.ts). */
+.md li.task-folded {
+  display: none;
+}
+.md li.task-fold {
+  list-style: none;
+}
+.md button.task-fold-toggle {
+  margin: 0.1em 0 0.1em -1.55em;
+  padding: 0.1em 0.5em 0.1em 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.md button.task-fold-toggle::before {
+  content: '▸';
+  display: inline-block;
+  width: 1.55em;
+  text-align: center;
+}
+.md button.task-fold-toggle[aria-expanded='true']::before {
+  content: '▾';
+}
+.md button.task-fold-toggle:hover {
+  color: var(--fg);
+}
+.md a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 2px;
+}
+.md a.wikilink {
+  text-decoration: none;
+  background: var(--accent-soft);
+  padding: 0.05em 0.25em;
+  border-radius: 0.25em;
+}
+.md a.wikilink.unresolved {
+  background: transparent;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--muted);
+  border-radius: 0;
+}
+/* Footnotes */
+.md sup.footnote-ref a {
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+.md section.footnotes {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.md a.footnote-backref {
+  text-decoration: none;
+}
+
+/* #tags: a pill, as in Obsidian; a click searches for the tag. */
+.md a.tag,
+.cm-live .cm-lp-tag {
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.05em 0.5em;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+.md p.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 0 0 0.5em;
+}
+.md a.external::after {
+  content: '↗';
+  font-size: 0.75em;
+  margin-left: 0.15em;
+  opacity: 0.7;
+}
+.md .embed-mark {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.md .embed-note {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  border-radius: 0 0.5em 0.5em 0;
+  padding: 0.5em 1em 0.6em;
+  margin: 0.5em 0 1em;
+}
+.md .embed-note > .embed-title {
+  display: block;
+  font-size: calc(0.8rem * var(--text-scale));
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 0.4em;
+}
+.md .embed-note > div > :first-child {
+  margin-top: 0;
+}
+.md .embed-note > div > :last-child {
+  margin-bottom: 0;
+}
+.md li.task-item > input.task-static {
+  position: absolute;
+  left: -1.55em;
+  top: 0.28em;
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+}
+.md code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 0.3em;
+}
+.md pre {
+  background: var(--code-bg);
+  padding: 0.8em 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md blockquote {
+  border-left: 3px solid var(--line);
+  padding: 0.1em 0 0.1em 1em;
+  color: var(--muted);
+}
+.md blockquote > :last-child {
+  margin-bottom: 0;
+}
+.md :is(blockquote, details).callout {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5em;
+  padding: 0.7em 1em;
+  color: var(--fg);
+  background: var(--panel);
+}
+.md :is(blockquote, details):is(.callout-warning, .callout-caution, .callout-attention) {
+  border-left-color: #e0a100;
+}
+.md :is(blockquote, details):is(.callout-danger, .callout-error, .callout-bug, .callout-failure, .callout-fail, .callout-missing) {
+  border-left-color: var(--danger);
+}
+.md :is(blockquote, details):is(.callout-success, .callout-check, .callout-done, .callout-tip, .callout-hint, .callout-important) {
+  border-left-color: var(--ok);
+}
+.md .callout-title {
+  font-weight: 700;
+  margin-bottom: 0.35em;
+}
+.md details.callout > summary.callout-title {
+  cursor: pointer;
+}
+.md details.callout:not([open]) > summary.callout-title {
+  margin-bottom: 0;
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6em 0;
+}
+.md table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 0.35em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: var(--panel);
+  font-weight: 600;
+}
+/* The note's text may break anywhere, which in a table lets the layout
+   squeeze a column down to one letter. Cells break inside a word only when
+   the word alone does not fit, and a column of short values (an amount, a
+   date; classed by the renderer) does not wrap at all. */
+.md th,
+.md td {
+  overflow-wrap: break-word;
+}
+.md .col-short {
+  white-space: nowrap;
+}
+/* A table that ends in a column of long text (notes, remarks) has no room
+   for it on a narrow page. There each row becomes a card: the first column,
+   unless it is short itself, is the title; the short values stand in a row
+   under it, each with its header as a label, since the header row is gone;
+   the long text closes the card at full width. Which tables and which
+   cells, the renderer decides (classTableColumns). By the width of the
+   note, not of the screen, so the preview half of the split view gets it
+   too. */
+@container note (max-width: 40rem) {
+  .md table.table-stack {
+    display: grid;
+    justify-content: start;
+    column-gap: 1.4em;
+    overflow-x: auto;
+  }
+  .md table.stack-1 { grid-template-columns: repeat(1, auto); }
+  .md table.stack-2 { grid-template-columns: repeat(2, auto); }
+  .md table.stack-3 { grid-template-columns: repeat(3, auto); }
+  .md table.stack-4 { grid-template-columns: repeat(4, auto); }
+  .md table.stack-5 { grid-template-columns: repeat(5, auto); }
+  .md table.stack-6 { grid-template-columns: repeat(6, auto); }
+  .md table.stack-7 { grid-template-columns: repeat(7, auto); }
+  .md table.stack-8 { grid-template-columns: repeat(8, auto); }
+  .md table.stack-9 { grid-template-columns: repeat(9, auto); }
+  .md table.table-stack thead {
+    display: none;
+  }
+  .md table.table-stack tbody,
+  .md table.table-stack tr {
+    display: contents;
+  }
+  .md table.table-stack td {
+    border: 0;
+    padding: 0.15em 0;
+  }
+  .md table.table-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75em;
+    line-height: 1.3;
+  }
+  .md table.table-stack td.col-title,
+  .md table.table-stack td.col-long {
+    grid-column: 1 / -1;
+  }
+  .md table.table-stack td.col-title {
+    font-weight: 600;
+  }
+  .md table.table-stack td.col-long {
+    color: var(--muted);
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+  /* The long cell is the last one of every card, so it draws the line
+     between cards; an empty one still does. */
+  .md table.table-stack td.col-long {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.7em;
+    margin-bottom: 0.6em;
+  }
+  .md table.table-stack tr:last-child > td.col-long {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+}
+.md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.4em;
+}
+.md mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 0.15em;
+}
+/* ==🔴coloured== highlights; translucent, so they work on both themes. */
+.md mark.hl-red { background: color-mix(in srgb, #e5484d 35%, transparent); }
+.md mark.hl-orange { background: color-mix(in srgb, #f76b15 35%, transparent); }
+.md mark.hl-yellow { background: color-mix(in srgb, #ffc53d 45%, transparent); }
+.md mark.hl-green { background: color-mix(in srgb, #30a46c 35%, transparent); }
+.md mark.hl-blue { background: color-mix(in srgb, #0090ff 30%, transparent); }
+.md mark.hl-purple { background: color-mix(in srgb, #8e4ec6 30%, transparent); }
+.cm-live .cm-lp-highlight {
+  background: var(--mark);
+  border-radius: 0.15em;
+}
+.md kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+  padding: 0 0.35em;
+}
+.md details.frontmatter {
+  border: 1px solid var(--line);
+  border-radius: 0.5em;
+  padding: 0.4em 0.8em;
+  font-size: calc(0.85rem * var(--text-scale));
+  color: var(--muted);
+}
+.md details.frontmatter summary {
+  cursor: pointer;
+  user-select: none;
+}
+.md details.frontmatter pre {
+  margin: 0.5em 0 0.2em;
+  background: none;
+  padding: 0;
+  color: var(--fg);
+  white-space: pre-wrap;
+}
+
+/* A finger needs a bigger checkbox than a mouse, and room between two of
+   them. The sizes are in em of a 16px text: 1.5em is 24px. */
+@media (pointer: coarse) {
+  .md li.task-item {
+    margin: 0.3em 0;
+    padding-left: 0.45em;
+  }
+  .md li.task-item > input.task,
+  .md li.task-item > input.task-static {
+    width: 1.5em;
+    height: 1.5em;
+    top: 0.08em;
+  }
+  .cm-live .cm-lp-task {
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0.15em 0.5em 0.15em 0;
+    vertical-align: -0.5em;
+  }
+  .md li.task-fold {
+    margin: 0.3em 0;
+    padding-left: 0.45em;
+  }
+  .md button.task-fold-toggle {
+    min-height: 2em;
+  }
+}

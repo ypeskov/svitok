@@ -1,0 +1,698 @@
+{
+  "files": {
+    "Notes/Go toolchain.md": "Install the toolchain.\nначало слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово слово 😀 иголка в стоге сена хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост \nGo Go go\n",
+    "Notes/Links.md": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]\nİstanbul ΣΟΦΟΣ straße\n",
+    "Notes/Long.md": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx needle yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nneedle at the start zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+    "Notes/Spaces.md": "  padded with no-break space  \nfullwidth　space\n",
+    "Notes/data.json": "{\"needle\": true}\n",
+    "Notes/needle name.json": "{}\n",
+    "Notes/plain.txt": "A text file with a Needle.\n",
+    "attachments/схема.png": "not really a png\n",
+    "index.md": "Root note linking [[Long]] and [[Notes/Long]] and [[long.md]]\n",
+    "Заметки/Ёжик й.md": "ёжик и йод\n[[Молоко]]\n",
+    "Заметки/Комментарии.md": "Видна [[Цель]] тут.\n%%\nСкрытая [[Цель]] и тайнопись\n```\n[[Цель]]\n```\n%%\nВ строке %%[[Цель]]%% и [[Цель|снова]].\n`%%` [[Цель]] в конце\n%% незакрытый [[Цель]]\n",
+    "Заметки/Цель.md": "Цель ссылок.\n",
+    "Кухня/Йогурт.md": "# Йогурт\r\nМолоко и закваска.\r\n  Держать в тепле  \r\n[[Молоко]] и [[Кухня/Квашеная капуста|капуста]]\r\n",
+    "Кухня/Квашеная капуста.md": "Капуста, соль.\nСм. [[Йогурт#Закваска]] и ![[схема.png]]\n[[йогурт]] ещё раз, [[ Йогурт.md ]] и [[]] пусто\n",
+    "Кухня/Молоко.md": "МОЛОКО бывает разное.\nмолоко\nМолоко молоко\nчетвёртая строка про молоко\n"
+  },
+  "searches": [
+    {
+      "query": "МОЛОКО",
+      "hits": [
+        {
+          "path": "Кухня/Молоко.md",
+          "nameMatch": true,
+          "count": 4,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "МОЛОКО бывает разное."
+            },
+            {
+              "line": 2,
+              "text": "молоко"
+            },
+            {
+              "line": 3,
+              "text": "Молоко молоко"
+            }
+          ]
+        },
+        {
+          "path": "Кухня/Йогурт.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "Молоко и закваска."
+            },
+            {
+              "line": 4,
+              "text": "[[Молоко]] и [[Кухня/Квашеная капуста|капуста]]"
+            }
+          ]
+        },
+        {
+          "path": "Заметки/Ёжик й.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "[[Молоко]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "йогурт закваска",
+      "hits": [
+        {
+          "path": "Кухня/Йогурт.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "# Йогурт"
+            },
+            {
+              "line": 2,
+              "text": "Молоко и закваска."
+            }
+          ]
+        },
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "См. [[Йогурт#Закваска]] и ![[схема.png]]"
+            },
+            {
+              "line": 3,
+              "text": "[[йогурт]] ещё раз, [[ Йогурт.md ]] и [[]] пусто"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "йогурт капуста",
+      "hits": [
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "nameMatch": false,
+          "count": 3,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "Капуста, соль."
+            },
+            {
+              "line": 2,
+              "text": "См. [[Йогурт#Закваска]] и ![[схема.png]]"
+            },
+            {
+              "line": 3,
+              "text": "[[йогурт]] ещё раз, [[ Йогурт.md ]] и [[]] пусто"
+            }
+          ]
+        },
+        {
+          "path": "Кухня/Йогурт.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "# Йогурт"
+            },
+            {
+              "line": 4,
+              "text": "[[Молоко]] и [[Кухня/Квашеная капуста|капуста]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "go toolchain",
+      "hits": [
+        {
+          "path": "Notes/Go toolchain.md",
+          "nameMatch": true,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "Install the toolchain."
+            },
+            {
+              "line": 3,
+              "text": "Go Go go"
+            }
+          ]
+        },
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "   ",
+      "hits": []
+    },
+    {
+      "query": "needle",
+      "hits": [
+        {
+          "path": "Notes/needle name.json",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/Long.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "…xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx needle yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…"
+            },
+            {
+              "line": 2,
+              "text": "needle at the start zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz…"
+            }
+          ]
+        },
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+            }
+          ]
+        },
+        {
+          "path": "Notes/plain.txt",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "A text file with a Needle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "иголка",
+      "hits": [
+        {
+          "path": "Notes/Go toolchain.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "…во слово слово слово слово слово слово слово слово 😀 иголка в стоге сена хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хвост хво…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "ёжик",
+      "hits": [
+        {
+          "path": "Заметки/Ёжик й.md",
+          "nameMatch": true,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "ёжик и йод"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "йод",
+      "hits": [
+        {
+          "path": "Заметки/Ёжик й.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "ёжик и йод"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "padded",
+      "hits": [
+        {
+          "path": "Notes/Spaces.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "padded with no-break space"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "fullwidth　space",
+      "hits": [
+        {
+          "path": "Notes/Spaces.md",
+          "nameMatch": false,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "padded with no-break space"
+            },
+            {
+              "line": 2,
+              "text": "fullwidth　space"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "space",
+      "hits": [
+        {
+          "path": "Notes/Spaces.md",
+          "nameMatch": true,
+          "count": 2,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "padded with no-break space"
+            },
+            {
+              "line": 2,
+              "text": "fullwidth　space"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "капуста соль",
+      "hits": [
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "Капуста, соль."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "x",
+      "hits": [
+        {
+          "path": "Notes/plain.txt",
+          "nameMatch": true,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "A text file with a Needle."
+            }
+          ]
+        },
+        {
+          "path": "index.md",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+            }
+          ]
+        },
+        {
+          "path": "Notes/Long.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "istanbul",
+      "hits": [
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "İstanbul ΣΟΦΟΣ straße"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "σοφος",
+      "hits": []
+    },
+    {
+      "query": "STRASSE",
+      "hits": []
+    },
+    {
+      "query": "схема",
+      "hits": [
+        {
+          "path": "attachments/схема.png",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "См. [[Йогурт#Закваска]] и ![[схема.png]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "notes",
+      "hits": [
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": true,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+            }
+          ]
+        },
+        {
+          "path": "Notes/Go toolchain.md",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/Long.md",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/Spaces.md",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/data.json",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/needle name.json",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/plain.txt",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "index.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "Root note linking [[Long]] and [[Notes/Long]] and [[long.md]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Needle\tname",
+      "hits": [
+        {
+          "path": "Notes/needle name.json",
+          "nameMatch": true,
+          "count": 0,
+          "snippets": []
+        },
+        {
+          "path": "Notes/Links.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 1,
+              "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "тайнопись",
+      "hits": [
+        {
+          "path": "Заметки/Комментарии.md",
+          "nameMatch": false,
+          "count": 1,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "Скрытая [[Цель]] и тайнопись"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backlinks": [
+    {
+      "path": "Кухня/Йогурт.md",
+      "links": [
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "target": "Йогурт",
+          "line": 2,
+          "text": "См. [[Йогурт#Закваска]] и ![[схема.png]]"
+        },
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "target": "йогурт",
+          "line": 3,
+          "text": "[[йогурт]] ещё раз, [[ Йогурт.md ]] и [[]] пусто"
+        },
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "target": "Йогурт.md",
+          "line": 3,
+          "text": "[[йогурт]] ещё раз, [[ Йогурт.md ]] и [[]] пусто"
+        }
+      ]
+    },
+    {
+      "path": "Кухня/Молоко.md",
+      "links": [
+        {
+          "path": "Заметки/Ёжик й.md",
+          "target": "Молоко",
+          "line": 2,
+          "text": "[[Молоко]]"
+        },
+        {
+          "path": "Кухня/Йогурт.md",
+          "target": "Молоко",
+          "line": 4,
+          "text": "[[Молоко]] и [[Кухня/Квашеная капуста|капуста]]"
+        }
+      ]
+    },
+    {
+      "path": "Notes/Go toolchain.md",
+      "links": [
+        {
+          "path": "Notes/Links.md",
+          "target": "Go toolchain",
+          "line": 1,
+          "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+        },
+        {
+          "path": "Notes/Links.md",
+          "target": "Notes/Go toolchain.md",
+          "line": 1,
+          "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+        },
+        {
+          "path": "Notes/Links.md",
+          "target": "go TOOLCHAIN",
+          "line": 1,
+          "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+        }
+      ]
+    },
+    {
+      "path": "Notes/Long.md",
+      "links": [
+        {
+          "path": "index.md",
+          "target": "Long",
+          "line": 1,
+          "text": "Root note linking [[Long]] and [[Notes/Long]] and [[long.md]]"
+        },
+        {
+          "path": "index.md",
+          "target": "Notes/Long",
+          "line": 1,
+          "text": "Root note linking [[Long]] and [[Notes/Long]] and [[long.md]]"
+        },
+        {
+          "path": "index.md",
+          "target": "long.md",
+          "line": 1,
+          "text": "Root note linking [[Long]] and [[Notes/Long]] and [[long.md]]"
+        }
+      ]
+    },
+    {
+      "path": "Notes/plain.txt",
+      "links": [
+        {
+          "path": "Notes/Links.md",
+          "target": "plain.txt",
+          "line": 1,
+          "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+        }
+      ]
+    },
+    {
+      "path": "attachments/схема.png",
+      "links": [
+        {
+          "path": "Кухня/Квашеная капуста.md",
+          "target": "схема.png",
+          "line": 2,
+          "text": "См. [[Йогурт#Закваска]] и ![[схема.png]]"
+        }
+      ]
+    },
+    {
+      "path": "Notes/needle name.json",
+      "links": [
+        {
+          "path": "Notes/Links.md",
+          "target": "needle name.json",
+          "line": 1,
+          "text": "to [[Go toolchain]], [[Notes/Go toolchain.md|alias]], [[go TOOLCHAIN#h|a]] [[plain.txt]] [[plain]] [[needle name.json]]"
+        }
+      ]
+    },
+    {
+      "path": "Кухня/Квашеная капуста.md",
+      "links": [
+        {
+          "path": "Кухня/Йогурт.md",
+          "target": "Кухня/Квашеная капуста",
+          "line": 4,
+          "text": "[[Молоко]] и [[Кухня/Квашеная капуста|капуста]]"
+        }
+      ]
+    },
+    {
+      "path": "index.md",
+      "links": []
+    },
+    {
+      "path": "Заметки/Цель.md",
+      "links": [
+        {
+          "path": "Заметки/Комментарии.md",
+          "target": "Цель",
+          "line": 1,
+          "text": "Видна [[Цель]] тут."
+        },
+        {
+          "path": "Заметки/Комментарии.md",
+          "target": "Цель",
+          "line": 8,
+          "text": "В строке %%[[Цель]]%% и [[Цель|снова]]."
+        },
+        {
+          "path": "Заметки/Комментарии.md",
+          "target": "Цель",
+          "line": 9,
+          "text": "`%%` [[Цель]] в конце"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+/bin/
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+*.test
+*.out
+.env
+CLAUDE.local.md
+web/e2e/.results*/
+web/e2e/shots/
