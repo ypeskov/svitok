@@ -270,8 +270,11 @@ ACCEPT_DIR=/path/on/ext4 make accept
 ```
 
 The browser tests generate their own vaults, check every result on disk
-byte for byte, and write screenshots to `web/e2e/shots/`. `make e2e` does
-not rebuild the frontend: run `make build` first after a change in `web/`.
+byte for byte, and write screenshots to `web/e2e/shots/`. `make e2e`
+builds the frontend first when there is no build yet (a fresh clone) or a
+file under `web/` is newer than the last one, and installs the npm
+packages when `web/package-lock.json` changed. The browsers themselves
+are installed once with `cd web && npx playwright install chromium`.
 
 They run in `E2E_WORKERS` parallel workers (default 4; a full run takes
 about 3 minutes). Each worker has three servers of its own: worker `i`

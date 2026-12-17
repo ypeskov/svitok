@@ -89,8 +89,8 @@ is safe, treat that as a claim to check.
     `make e2e-reviewer SPECS="e2e/edit.spec.ts"`.
   - Otherwise (no line, or a different id) run the full suite:
     `make e2e-reviewer`.
-  Report which case applied and both ids. `make e2e` does not rebuild the
-  frontend; run `make build` before the tests if `web/` changed.
+  Report which case applied and both ids. `make e2e` and
+  `make e2e-reviewer` build the frontend themselves when `web/` changed.
   Do not run `make accept` unless asked; say whether the change touches
   the save path and therefore needs it.
 

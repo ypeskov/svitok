@@ -8,6 +8,18 @@ web:
 server:
 	go build -o bin/vaultd ./cmd/vaultd
 
+# The frontend as the tests need it: packages installed when the lock file
+# changed, built when a source is newer than the last build (or there is no
+# build, as in a fresh clone). `make web` always does both.
+WEB_SOURCES := $(shell find web/src web/public web/tools web/index.html web/sw.template.js web/vite.config.ts web/tsconfig.json -type f)
+
+web/node_modules/.package-lock.json: web/package-lock.json
+	cd web && npm ci --no-fund --no-audit
+	@touch $@
+
+web/dist/index.html: $(WEB_SOURCES) web/package.json web/node_modules/.package-lock.json
+	cd web && npm run build
+
 # Static binaries for deployment (no libc dependency), frontend embedded.
 release: web
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o bin/vaultd-linux-amd64 ./cmd/vaultd
@@ -19,13 +31,15 @@ test-go:
 	go vet ./...
 	go test ./... -race
 
-test-web:
+test-web: web/node_modules/.package-lock.json
 	cd web && npm run typecheck && npm test
 
 # Browser tests against the real binary on generated vaults, in parallel
 # workers (E2E_WORKERS, see README). E2E_WEBKIT=1 adds an iPhone (WebKit)
-# run. On success it prints the tree id the full suite passed on.
-e2e: server
+# run. On success it prints the tree id the full suite passed on. The
+# frontend is built first when it is missing or older than its sources:
+# the binary embeds it, so it comes before `server`.
+e2e: web/dist/index.html server
 	@before=$$($(MAKE) -s --no-print-directory tree-id) && \
 	  (cd web && npx playwright test) && \
 	  after=$$($(MAKE) -s --no-print-directory tree-id) && \
@@ -35,7 +49,7 @@ e2e: server
 # The same tests on ports, directories and a results folder of their own,
 # so that they can run beside `make e2e`. SPECS limits them to some spec
 # files, e.g. SPECS="e2e/edit.spec.ts e2e/stale.spec.ts".
-e2e-reviewer: server
+e2e-reviewer: web/dist/index.html server
 	cd web && E2E_PORT=3310 E2E_DIR=$$HOME/.cache/svitok-e2e-reviewer E2E_RESULTS=e2e/.results-reviewer npx playwright test $(SPECS)
 
 # An id of the working tree as it is: HEAD, uncommitted changes and
