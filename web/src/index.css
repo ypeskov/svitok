@@ -790,3 +790,48 @@ select {
     min-height: 2em;
   }
 }
+
+/* A PDF drawn by pdf.js (components/PdfView.tsx). */
+.pdf-view {
+  min-width: 0;
+}
+.pdf-bar {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: max-content;
+  margin: 0.5rem auto 0;
+  padding: 0 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+.pdf-count {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  min-width: 100%;
+}
+.pdf-page {
+  flex: none;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 6px rgb(0 0 0 / 0.12);
+}
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

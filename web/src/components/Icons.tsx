@@ -19,6 +19,7 @@ export const IconChevron = ({ open }: { open: boolean }) => (
   </svg>
 )
 export const IconPlus = () => <Svg><path d="M12 5v14M5 12h14" /></Svg>
+export const IconMinus = () => <Svg><path d="M5 12h14" /></Svg>
 export const IconFolderPlus = () => <Svg><path d="M3 6.5h6l2 2.5h10v10.500H3z" /><path d="M12 12v5M9.500 14.500h5" /></Svg>
 export const IconMore = () => <Svg><circle cx="5" cy="12" r="1.2" fill="currentColor" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /><circle cx="19" cy="12" r="1.2" fill="currentColor" /></Svg>
 export const IconLink = () => <Svg size={16}><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1" /><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1" /></Svg>

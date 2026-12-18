@@ -129,6 +129,11 @@ const en = {
   // binary
   notText: 'This file is not text and cannot be edited here.',
   tooLarge: 'This file is too large to show here.',
+  pdfFailed: 'This PDF could not be shown here.',
+  pdfPages: 'PDF pages',
+  pdfPage: (n: number, total: number) => `${n} / ${total}`,
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
   // conflict
   conflictTitle: 'The file changed on disk while you were editing',
   conflictText: (n: number) =>
@@ -323,6 +328,11 @@ const ru: Dict = {
   folderEmpty: 'Папка пуста',
   notText: 'Это не текстовый файл, править его здесь нельзя.',
   tooLarge: 'Файл слишком большой, чтобы показать его здесь.',
+  pdfFailed: 'Этот PDF не удалось показать здесь.',
+  pdfPages: 'Страницы PDF',
+  pdfPage: (n: number, total: number) => `${n} / ${total}`,
+  zoomIn: 'Крупнее',
+  zoomOut: 'Мельче',
   conflictTitle: 'Файл изменился на диске, пока вы его правили',
   conflictText: (n) =>
     `Другая программа сохранила эту заметку, и ${n === 1 ? 'одно место изменено' : 'несколько мест (' + n + ') изменены'} и там, и здесь. Ничего не перезаписано. Ниже ваш текст; подсвечено то, чем он отличается от версии на диске.`,
@@ -511,6 +521,11 @@ const uk: Dict = {
   folderEmpty: 'Папка порожня',
   notText: 'Це не текстовий файл, редагувати його тут не можна.',
   tooLarge: 'Файл завеликий, щоб показати його тут.',
+  pdfFailed: 'Цей PDF не вдалося показати тут.',
+  pdfPages: 'Сторінки PDF',
+  pdfPage: (n: number, total: number) => `${n} / ${total}`,
+  zoomIn: 'Більше',
+  zoomOut: 'Менше',
   conflictTitle: 'Файл змінився на диску, поки ви його редагували',
   conflictText: (n) =>
     `Інша програма зберегла цю нотатку, і ${n === 1 ? 'одне місце змінено' : 'кілька місць (' + n + ') змінено'} і там, і тут. Нічого не перезаписано. Нижче ваш текст; підсвічено те, чим він відрізняється від версії на диску.`,

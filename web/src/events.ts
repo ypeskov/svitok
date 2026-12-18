@@ -3,7 +3,7 @@ import { api, setUnreachableHandler, type ChangeEvent, type LateConflict, type P
 import { getActiveDoc } from './active'
 import * as offline from './offline/runtime'
 import { vapi } from './offline/vaultApi'
-import { isImage } from './lib/links'
+import { isImage, isPdf } from './lib/links'
 import { fileChanged, servedFromCopy, serverBack, useStore } from './store'
 
 const changeListeners = new Set<() => void>()
@@ -60,11 +60,11 @@ export function connectEvents(): () => void {
     })
     es.addEventListener('change', (e) => {
       const ev = JSON.parse((e as MessageEvent<string>).data) as ChangeEvent
-      // A changed file keeps its place in the tree. A changed picture
-      // needs the listing again all the same: pictures are addressed by
+      // A changed file keeps its place in the tree. A changed picture or
+      // PDF needs the listing again all the same: they are addressed by
       // what it says about their files (the store's rawVersions).
       fileChanged(ev)
-      if (ev.type !== 'changed' || isImage(ev.path)) void refreshTree(120)
+      if (ev.type !== 'changed' || isImage(ev.path) || isPdf(ev.path)) void refreshTree(120)
       getActiveDoc()?.onRemote(ev)
       offline.onChange(ev)
       for (const fn of changeListeners) fn()

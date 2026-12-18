@@ -88,7 +88,7 @@ Do these in order. Stop at the first one that does not hold.
 ### 1. Build and install the binary (on the production server)
 
 Production builds from the repository itself; nothing is copied from the
-development VM. Needs Go 1.27 and Node.js 22+.
+development VM. Needs Go 1.27 and Node.js 22.13+.
 
 ```sh
 git clone https://github.com/ypeskov/svitok.git && cd svitok    # or: git pull

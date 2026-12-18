@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import { TOKEN } from './env'
-import { abs, disk, editor, exists, href, isPhone, login, open, png, preview, sha, status, typeAtEnd, unique, writeExternal } from './helpers'
+import { abs, disk, editor, exists, href, isPhone, login, open, pdf, png, preview, sha, status, typeAtEnd, unique, writeExternal } from './helpers'
 
 // The offline mode: the vault kept on the device, the app starting without
 // the server, and changes made meanwhile reaching the disk afterwards the
@@ -344,6 +344,25 @@ test('a picture in a note is shown without the server, from the one copy kept of
     )
   expect(await downloaded()).toBe(20)
   expect(await downloaded('&v=abc.1')).toBe(20)
+  expect(trouble).toEqual([])
+})
+
+test('a PDF is drawn without the server: its bytes, and the scripts that draw it, are on the device', async ({ page }, info) => {
+  const trouble = watch(page)
+  const rel = unique(info, 'kept.pdf')
+  writeExternal(rel, pdf(2))
+  await page.goto('/')
+  await enable(page)
+  // Never opened while the server was there: the viewer's scripts come
+  // from the worker's cache like the rest of the app.
+  await goOffline(page)
+  await page.reload()
+  await expect(page.getByRole('list', { name: 'Files' })).toBeVisible()
+  await page.goto(href(rel))
+  const drawn = page.getByRole('main').locator('.pdf-page canvas')
+  await expect(drawn).toHaveCount(2)
+  const middle = await drawn.first().evaluate((el: HTMLCanvasElement) => [...el.getContext('2d')!.getImageData(el.width >> 1, el.height >> 1, 1, 1).data].join())
+  expect(middle).toBe('0,0,255,255')
   expect(trouble).toEqual([])
 })
 

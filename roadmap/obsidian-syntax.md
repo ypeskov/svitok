@@ -56,7 +56,7 @@ come first anyway.
 | Image `![[img.png\|100x145]]` (width x height) | works | source text | Never wider than the text column; the height then follows the width |
 | Markdown image size `![alt\|100](img)`, `![alt\|100x145](img)` | works | source text | |
 | External images | — | — | Deliberately not loaded (no third-party requests); shown as a link |
-| Embed PDF `![[a.pdf]]`, `#page=3`, `#height=400` | missing | source text | Shown as a link |
+| Embed PDF `![[a.pdf]]`, `#page=3`, `#height=400` | missing | source text | Shown as a link; the link opens the PDF in the page |
 | Embed audio, video | missing | source text | Shown as a link |
 | Embed canvas, search results | missing | source text | Out of scope |
 | Footnotes `[^1]` and `[^1]: text`, named `[^note]` | works | source text | Numbered in order of use; a click goes to the note and back (was rendered as a link before) |

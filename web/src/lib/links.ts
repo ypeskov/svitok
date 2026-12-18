@@ -33,6 +33,8 @@ export const dirName = (p: string) => (p.includes('/') ? p.slice(0, p.lastIndexO
 export const isMarkdown = (p: string) => /\.md$/i.test(p)
 /** A file the page shows as a picture, from the address of its bytes. */
 export const isImage = (p: string) => /\.(png|jpe?g|gif|webp|avif|bmp|svg)$/i.test(p)
+/** A file the page draws with pdf.js (components/PdfView.tsx). */
+export const isPdf = (p: string) => /\.pdf$/i.test(p)
 export const noteTitle = (p: string) => stripMd(baseName(p))
 
 export interface LinkIndex {

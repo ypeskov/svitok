@@ -260,7 +260,16 @@ it is tested without a browser.
 - **Rendering.** markdown-it with HTML enabled, then DOMPurify. Remote
   images are replaced by links and the Content-Security-Policy allows no
   other origin, so opening a note never contacts a third party. Files from
-  the vault are served with `Content-Security-Policy: sandbox`. The
+  the vault are served with `Content-Security-Policy: sandbox`. A PDF is
+  not handed to the browser's viewer (a phone has none inside a page,
+  and that policy would stop it): the page fetches its bytes from
+  `/api/raw` like any attachment and pdf.js draws the pages on canvases
+  (`web/src/components/PdfView.tsx`, loaded when a PDF is opened). The
+  server's headers are the same as before: pdf.js runs without
+  WebAssembly, which the page's policy does not allow, and takes its
+  JBIG2 and JPEG 2000 decoders as scripts from `/pdfjs/` on this origin
+  (`web/tools/pdf-plugin.mjs`). A file named `.pdf` is never opened as
+  text, whatever its bytes are. The
   sanitiser drops every `id` (a note could otherwise clobber the page's
   globals), so footnotes link to each other through `data-footnote*`
   attributes and the reading view scrolls by those.
@@ -789,7 +798,13 @@ page's own code requires a session.
   connections only from the server's own origin; HSTS; no framing; no
   referrer; `no-store` on every API response.
 - **What a note can do.** Nothing: its HTML is sanitised, remote images
-  are not loaded, and files served from the vault are sandboxed.
+  are not loaded, and files served from the vault are sandboxed. A PDF
+  is the exception to the last part: its bytes are read by pdf.js in a
+  worker of the app's own origin, where the sandbox of the `/api/raw`
+  answer does not apply. What stands there instead is pdf.js itself and
+  the page's policy: no script from the document is run (scripting and
+  XFA forms are off), nothing but canvases reaches the page, and there
+  is no `eval` and no WebAssembly.
 
 Not covered: a compromised browser or device with a live session; a
 device with the offline mode on in the hands of somebody else (limit 13); a
@@ -1086,6 +1101,31 @@ These are real and are not hidden by the UI.
     found" when shown). Two browser windows of one browser share one
     stored list, and the last one to change its tabs decides what a
     reload brings back.
+
+32. **PDF: pictures of pages, nothing more.** Text cannot be selected
+    or searched, links and form fields inside the document do nothing,
+    and a document that asks for a password is not shown (it can be
+    downloaded). Only pages within a window's height of the visible
+    ones are drawn; a page larger than 12 million pixels on the screen
+    is drawn at a lower density. The whole file is fetched and held in
+    memory, so a very large one may not open on a phone. Fonts that a
+    PDF names without containing them are replaced by fonts of the
+    device, and the predefined CJK character maps are not shipped, so
+    such text can come out wrong. Without WebAssembly there is no ICC
+    colour management, and JBIG2 and JPEG 2000 pictures decode more
+    slowly. A changed PDF is followed the way a picture is, with the
+    same blind spots (limit 27), and one more: shown from the worker's
+    copy while the server gave no answer, it is not asked for again
+    when the server is back, only when the file changes or the page is
+    reloaded. A fetch that fails (the network, a `502`) is not tried
+    again either: "could not be shown" stays until then. A text file
+    named `.pdf` could be edited before and cannot now; if such a file
+    has an unsent conflict from the offline mode, there is no view left
+    to answer it in (not tried). The viewer adds about 2.3 MiB to what a device with the
+    offline mode on keeps of the app. Tested in Chromium only, with
+    PDFs the tests write themselves; one printed by Chromium was looked
+    at by hand. No scanned or encrypted document was tried, and no real
+    phone.
 
 ## Acceptance test 0
 

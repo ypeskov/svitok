@@ -25,7 +25,9 @@ note on the device); create / rename / move / delete for notes and
 folders, with links in other notes updated when something moves; autosave,
 automatic three-way merge with a conflict view when it cannot merge, live
 updates when other programs change the vault (a picture shown in a note
-is replaced when its file is), optional upload of saved
+is replaced when its file is); a picture or a PDF opened as a file is
+shown in the page (a PDF page by page, with zoom, also on a phone and
+without the server); optional upload of saved
 notes to a cloud folder through rclone; optionally, per device, a copy of
 the vault in the browser so that the app (installable as a PWA) starts,
 reads, searches, edits, creates and deletes notes without the server and
@@ -36,7 +38,7 @@ light and dark; desktop and phone layouts; optional full-width text.
 
 - Linux 5.6+ (uses `openat2` and `renameat2`), ext4 or another filesystem
   that supports `RENAME_EXCHANGE`
-- Go 1.27 and Node.js 22+ to build
+- Go 1.27 and Node.js 22.13+ to build
 - Python 3 for the fixture generator and the stress test's external writers
 
 ## Build and run
@@ -317,7 +319,8 @@ in Chromium against the real binary: it cuts the browser's network,
 works, restores it and compares the files on disk. IndexedDB and the
 service worker are covered only there. One thing the simulated network
 loss does not stop is the save a closing page sends on its way out; the
-tests account for it. `web/public/*.png` are drawn from `favicon.svg` by
+tests account for it. `web/e2e/pdf.spec.ts` draws PDFs it writes itself
+and reads the colours back from the canvases. `web/public/*.png` are drawn from `favicon.svg` by
 `node web/tools/make-icons.mjs` and committed.
 
 Push on write is tested without rclone: `tools/fake_rclone.py` stands in
@@ -347,6 +350,10 @@ limits.
 - Links written as `[text](Note.md)` are followed and resolved, but only
   wikilinks are rewritten when a note moves.
 - Embeds are one level deep: an embed inside an embedded note stays a link.
+- A PDF is a row of pictures of its pages: no selecting or searching
+  its text, no links or forms inside it, no password prompt, and
+  `![[a.pdf]]` in a note is a link to it, not the document itself
+  (`DESIGN.md`, limit 32).
 - Offline mode: renaming, moving and folder operations are not queued;
   the local copy is not encrypted; nothing is sent while the app is
   closed. Not tried on a real phone. The copy of an attachment can stay
@@ -357,5 +364,7 @@ limits.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). What an existing installation has to do at an
+MIT, see [LICENSE](LICENSE). The built frontend contains its libraries,
+among them pdf.js (Apache-2.0) with its JBIG2 and JPEG 2000 decoders.
+What an existing installation has to do at an
 upgrade is in [CHANGELOG.md](CHANGELOG.md).

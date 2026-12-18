@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { EditorView } from '@codemirror/view'
 import { api } from '../api'
 import { setActiveDoc, setActiveSession } from '../active'
 import { DocController, type DocState } from '../doc'
-import { baseName, dirName, isImage, isMarkdown, noteTitle } from '../lib/links'
+import { baseName, dirName, isImage, isMarkdown, isPdf, noteTitle } from '../lib/links'
 import { openDraftSession, type DraftSession } from '../offline/drafts'
 import * as offline from '../offline/runtime'
 import { vapi } from '../offline/vaultApi'
@@ -21,6 +21,9 @@ import { setLinkTarget } from './QuickSwitcher'
 import { Toolbar } from './Toolbar'
 
 const MAX_TEXT_VIEW = 2 << 20
+
+// pdf.js is as large as the rest of the app: fetched when a PDF is opened.
+const PdfView = lazy(() => import('./PdfView'))
 
 function useWide(): boolean {
   const query = '(min-width: 900px)'
@@ -217,7 +220,9 @@ function Message({ title, text, children }: { title: string; text?: string; chil
   )
 }
 
-/** A file that is shown but not edited as text: images, PDFs, anything binary. */
+/** A file that is shown but not edited as text: images, PDFs, anything binary.
+ *  Mounted with the path as its key: what it holds of one file (a PDF on
+ *  screen, a failure) must not be shown under the name of the next. */
 export function FileView({ path, reason }: { path: string; reason: 'binary' | 'large' }) {
   const t = useStore((s) => s.t)
   // Its address names its version, which the file list brings: shown
@@ -230,6 +235,26 @@ export function FileView({ path, reason }: { path: string; reason: 'binary' | 'l
   }, [])
   const listed = useStore((s) => s.entries !== null) || waited
   const version = useStore((s) => s.rawVersions.get(path))
+  const [pdfFailed, setPdfFailed] = useState(false)
+  const download = (
+    <a className="btn mt-4" href={api.rawUrl(path, true)} download={baseName(path)}>
+      {t.download}
+    </a>
+  )
+  if (isPdf(path)) {
+    // The pages bring their own margins, and may be wider than the window.
+    return (
+      <>
+        {listed && (
+          <Suspense fallback={null}>
+            <PdfView src={api.rawUrl(path, false, version)} onFail={setPdfFailed} />
+          </Suspense>
+        )}
+        {pdfFailed && <p className="mt-10 px-4 text-center text-muted">{t.pdfFailed}</p>}
+        <div className="px-4 pb-4 text-center">{download}</div>
+      </>
+    )
+  }
   return (
     <div className="p-4 text-center">
       {!isImage(path) ? (
@@ -237,9 +262,7 @@ export function FileView({ path, reason }: { path: string; reason: 'binary' | 'l
       ) : listed ? (
         <img src={api.rawUrl(path, false, version)} alt={baseName(path)} className="mx-auto max-h-[75vh] max-w-full rounded-lg" />
       ) : null}
-      <a className="btn mt-4" href={api.rawUrl(path, true)} download={baseName(path)}>
-        {t.download}
-      </a>
+      {download}
     </div>
   )
 }
@@ -253,6 +276,9 @@ export function NoteView({ path, heading }: { path: string; heading: string }) {
   const wide = useWide()
   const md = isMarkdown(path)
   const tooLarge = !md && (entry?.size ?? 0) > MAX_TEXT_VIEW
+  // Never read as text: too long for the editor, or a PDF, which is drawn
+  // even when every byte of it happens to be text.
+  const asFile = tooLarge || isPdf(path)
 
   const [ctrl, setCtrl] = useState<DocController | null>(null)
   const [session, setSession] = useState<DraftSession | null>(null)
@@ -263,7 +289,7 @@ export function NoteView({ path, heading }: { path: string; heading: string }) {
   }, [])
 
   useEffect(() => {
-    if (tooLarge) return
+    if (asFile) return
     // With the vault kept on this device, reads fall back to that copy and
     // unsent text of a note is stored there as it is typed.
     const docApi = { read: vapi.read, save: vapi.save }
@@ -310,16 +336,16 @@ export function NoteView({ path, heading }: { path: string; heading: string }) {
         .then(() => sess?.release())
         .finally(() => c.dispose())
     }
-  }, [path, md, tooLarge])
+  }, [path, md, asFile])
 
-  if (tooLarge) {
+  if (asFile) {
     return (
       <>
         <Header path={path}>
           <ActionsMenu path={path} />
         </Header>
         <div className="min-h-0 flex-1 overflow-auto">
-          <FileView path={path} reason="large" />
+          <FileView key={path} path={path} reason={tooLarge ? 'large' : 'binary'} />
         </div>
       </>
     )
@@ -434,7 +460,7 @@ function Loaded({ ctrl, session, path, heading, wide, md, view, onView, mode: st
       </Message>
     )
   else if (s.status === 'error') body = <Message title={t.loadError} />
-  else if (s.status === 'binary') body = <FileView path={path} reason="binary" />
+  else if (s.status === 'binary') body = <FileView key={path} path={path} reason="binary" />
   else if (s.conflict) body = <ConflictView ctrl={ctrl} conflict={s.conflict} busy={s.saving} />
   else {
     const editor = <Editor ctrl={ctrl} readOnly={!md} live={mode === 'live'} onView={onView} />

@@ -53,6 +53,32 @@ export function png(width: number, height: number): Buffer {
   ])
 }
 
+/** A PDF of `pages` pages, each `width` by `height` points and filled with
+ *  one colour (`rgb`, three numbers from 0 to 1 as a PDF writes them). */
+export function pdf(pages: number, width = 200, height = 100, rgb = '0 0 1'): Buffer {
+  const objects: string[] = ['<< /Type /Catalog /Pages 2 0 R >>', '']
+  const kids: string[] = []
+  for (let i = 0; i < pages; i++) {
+    const n = objects.length + 1
+    kids.push(`${n} 0 R`)
+    const draw = `${rgb} rg 0 0 ${width} ${height} re f`
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Contents ${n + 1} 0 R >>`)
+    objects.push(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`)
+  }
+  objects[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages} >>`
+  let out = '%PDF-1.4\n'
+  const at: number[] = []
+  objects.forEach((body, i) => {
+    at.push(out.length)
+    out += `${i + 1} 0 obj\n${body}\nendobj\n`
+  })
+  const xref = out.length
+  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`
+  for (const o of at) out += String(o).padStart(10, '0') + ' 00000 n \n'
+  out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+  return Buffer.from(out, 'latin1')
+}
+
 export async function login(page: Page) {
   const res = await page.request.post('/api/login', { data: { token: TOKEN }, headers: { 'X-Requested-With': 'svitok' } })
   expect(res.status()).toBe(204)
