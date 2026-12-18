@@ -50,7 +50,7 @@ export function Preview({ ctrl, path, text, heading, canEdit }: Props) {
         resolve: (target) => resolveLink(links, target, path),
         noteHref: (p) => noteHref(p),
         rawHref: (p) => api.rawUrl(p, false, rawVersions.get(p)),
-        labels: { properties: t.properties, embedded: t.embedded },
+        labels: { embedded: t.embedded },
         fold: { open: openFolds(path), label: t.tasksChecked },
       }),
     // foldRev stands for the stored state.
@@ -102,7 +102,7 @@ export function Preview({ ctrl, path, text, heading, canEdit }: Props) {
           resolve: (t2) => resolveLink(links, t2, target),
           noteHref: (p) => noteHref(p),
           rawHref: (p) => api.rawUrl(p, false, rawVersions.get(p)),
-          labels: { properties: t.properties, embedded: t.embedded },
+          labels: { embedded: t.embedded },
           embedded: true,
         })
         wrap.append(title, body)

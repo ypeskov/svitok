@@ -277,7 +277,9 @@ it is tested without a browser.
   Obsidian's order: exact path, path relative to the note, then any file
   whose path ends with the target; among several, the note's own folder
   first, then the shortest path. The server only pre-filters backlinks by
-  file name.
+  file name. The page shows no list of backlinks and no properties block
+  at present: of the frontmatter the reading view shows the tags only.
+  `/api/backlinks` and its offline twin stay, without a caller in the page.
 - **Live preview** is the same editor with decorations: markup the cursor
   is not on is hidden or drawn as what it means. The document is not
   touched; a test feeds it every awkward fragment and checks that. A click

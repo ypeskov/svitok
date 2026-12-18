@@ -65,8 +65,8 @@ come first anyway.
 | `~~strikethrough~~` | works | works | |
 | Bold, italic, `***both***`, `__`/`_` forms | works | works | |
 | Tags `#tag`, nested `#a/b` | works | works | Drawn as a pill; a click searches for `#tag`. The search is substring search: `#a` also finds `#ab` |
-| Tags in frontmatter `tags: [a, b]`, YAML list, `tag:` | works | — | A row of tag pills above the properties block |
-| Properties (frontmatter) | partial | partial | A collapsed block of raw YAML; Obsidian shows a table |
+| Tags in frontmatter `tags: [a, b]`, YAML list, `tag:` | works | — | A row of tag pills above the text |
+| Properties (frontmatter) | missing | partial | Not shown on purpose: the reading view shows only the tags; the raw YAML is in the editor. Obsidian shows a table |
 | Task lists `- [ ]`, `- [x]` | works | works | Clickable, in numbered lists too |
 | Other task statuses `- [?]`, `- [-]` (Obsidian: checked) | works | source text | Checked, with `data-task` on the item; a click unchecks to `[ ]` |
 | Callouts `> [!type] title` | works | source text | |

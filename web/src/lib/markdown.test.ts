@@ -6,7 +6,7 @@ const ctx: RenderContext = {
   resolve: (t) => files[t] ?? null,
   noteHref: (p) => '/v/' + encodeURI(p),
   rawHref: (p) => '/api/raw?path=' + encodeURIComponent(p),
-  labels: { properties: 'Properties', embedded: 'Embedded' },
+  labels: { embedded: 'Embedded' },
 }
 const html = (s: string) => renderMarkdown(s, ctx)
 const dom = (s: string) => {
@@ -126,9 +126,11 @@ describe('tasks, callouts, frontmatter', () => {
     expect(d.textContent).not.toMatch(/\[-\]|\[\?\]/)
     expect(d.querySelector('li a.wikilink')).not.toBeNull()
   })
-  it('shows frontmatter as a collapsed block, verbatim', () => {
+  it('does not show frontmatter, neither as a block nor as text', () => {
     const d = dom('---\ntitle:   "x"\ntags: [a, b]\n---\n# Head\n')
-    expect(d.querySelector('details.frontmatter pre')!.textContent).toBe('title:   "x"\ntags: [a, b]')
+    expect(d.querySelector('details')).toBeNull()
+    expect(d.querySelector('pre')).toBeNull()
+    expect(d.textContent).not.toMatch(/title|"x"/)
     expect(d.querySelector('h1')!.textContent).toBe('Head')
     expect(d.querySelector('hr')).toBeNull()
   })
@@ -232,11 +234,12 @@ describe('tags', () => {
     expect([...d.querySelectorAll('a.tag')].map((a) => (a as HTMLElement).dataset.tag)).toEqual(['a', 'b', 'd'])
     expect(d.innerHTML).not.toMatch(/onerror/)
   })
-  it('shows the tags property as tag links above the properties', () => {
+  it('shows the tags property as tag links above the text', () => {
     const d = dom('---\ntitle: x\ntags: [one, two/three]\n---\ntext')
     const row = d.querySelector('p.note-tags')!
     expect([...row.querySelectorAll('a.tag')].map((a) => (a as HTMLElement).dataset.tag)).toEqual(['one', 'two/three'])
-    expect(row.nextElementSibling!.matches('details.frontmatter')).toBe(true)
+    expect(d.firstElementChild).toBe(row)
+    expect(row.nextElementSibling!.textContent).toBe('text')
     const embedded = document.createElement('div')
     embedded.innerHTML = renderMarkdown('---\ntags: [one]\n---\ntext', { ...ctx, embedded: true })
     expect(embedded.querySelector('.note-tags')).toBeNull()
@@ -282,7 +285,10 @@ describe('comments', () => {
     expect(dom('100\\%\\% sure').textContent!.trim()).toBe('100%% sure')
   })
   it('leaves frontmatter alone', () => {
-    expect(dom('---\nx: "50%%"\n---\ntext').querySelector('details pre')!.textContent).toBe('x: "50%%"')
+    // A %% in a property opens no comment: the text after it is shown.
+    const d = dom('---\nx: "50%%"\ntags: [a]\n---\ntext')
+    expect(d.querySelector('p:not(.note-tags)')!.textContent).toBe('text')
+    expect(d.querySelector('a.tag')!.textContent).toBe('#a')
   })
   it('hides comments in an embedded section and finds no heading inside one', () => {
     const src = '# A\nkeep %%drop%%\n%%\n# B\n%%\n# C\nc'

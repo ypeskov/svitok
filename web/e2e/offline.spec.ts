@@ -84,7 +84,7 @@ test('with the switch on, the app starts and reads without the server', async ({
   await page.goto(href(rel))
   await expect(preview(page).getByRole('heading', { name: 'Kept on the device' })).toBeVisible()
 
-  // Search and backlinks come from the copy.
+  // Search comes from the copy.
   await sidebar(page)
   await page.getByRole('tab', { name: 'Search' }).click()
   await page.getByRole('searchbox', { name: 'Search' }).fill('FINDABLE-' + info.project.name)
@@ -94,7 +94,10 @@ test('with the switch on, the app starts and reads without the server', async ({
   await page.getByRole('tab', { name: 'Files' }).click()
   await closeSidebar(page)
   await page.goto(href('Verses/Осень.md'))
-  await expect(page.getByRole('main').getByRole('link', { name: 'read', exact: false }).first()).toBeVisible()
+  // Another note opens from the copy too, and ends with its own text: no
+  // list of the notes that link here.
+  await expect(preview(page)).toContainText('Унылая пора')
+  await expect(page.getByText('Linked from')).toHaveCount(0)
   expect(trouble).toEqual([])
 })
 

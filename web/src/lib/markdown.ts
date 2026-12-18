@@ -15,7 +15,7 @@ export interface RenderContext {
   noteHref(path: string): string
   /** Address of a file's bytes. */
   rawHref(path: string): string
-  labels: { properties: string; embedded: string }
+  labels: { embedded: string }
   /** The text is shown inside another note: its checkboxes are not clickable. */
   embedded?: boolean
   /** Fold the checked items of task lists (see taskFold.ts). */
@@ -346,10 +346,8 @@ export function renderMarkdown(text: string, context: RenderContext): string {
     // the checkboxes after them still know their line.
     let html = md.render(stripComments(body, 0))
     if (frontmatter !== null && frontmatter.trim() !== '' && !context.embedded) {
-      html =
-        `<details class="frontmatter"><summary>${esc(context.labels.properties)}</summary><pre>${esc(frontmatter)}</pre></details>` +
-        html
-      // The tags property, as the same links as tags in the text.
+      // The properties themselves are not shown, only the tags property,
+      // as the same links as tags in the text.
       const tags = frontmatterTags(frontmatter)
       if (tags.length) html = `<p class="note-tags">${tags.map(tagLink).join(' ')}</p>` + html
     }

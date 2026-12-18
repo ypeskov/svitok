@@ -46,8 +46,9 @@ test('wikilinks resolve the way Obsidian resolves them', async ({ page }) => {
   await expect(md.locator('a[data-heading="Варка"]')).toHaveAttribute('data-path', 'Кухня/Бульон.md')
   // Unresolved link is marked, not broken.
   await expect(md.locator('a.unresolved').first()).toHaveText('Пампушки')
-  // Frontmatter is shown apart, not as text.
-  await expect(md.locator('details.frontmatter')).toContainText('aliases:')
+  // Frontmatter is not shown, neither as a block nor as text.
+  await expect(md.locator('details.frontmatter')).toHaveCount(0)
+  await expect(md).not.toContainText('aliases:')
   // Drive link: plain external link.
   const drive = md.locator('a.external')
   await expect(drive).toHaveText('борщ')
@@ -145,7 +146,7 @@ test('checkboxes are big enough for a finger on a touch screen', async ({ page }
   await check(editor(page).locator('input.cm-lp-task'))
 })
 
-test('quick switcher, full-text search and backlinks', async ({ page }) => {
+test('quick switcher and full-text search; no backlinks section', async ({ page }) => {
   await page.goto('/')
   if (isPhone(page)) {
     await openSidebar(page)
@@ -166,8 +167,9 @@ test('quick switcher, full-text search and backlinks', async ({ page }) => {
   await expect(preview(page).getByRole('heading', { name: 'Борщ' })).toBeVisible()
 
   await open(page, 'Кухня/Бульон.md', 'Read')
-  const back = page.locator('section', { hasText: 'Linked from' })
-  await expect(back.getByRole('link', { name: 'Борщ' })).toBeVisible()
+  // The reading view ends with the note: no list of the notes that link here.
+  await expect(preview(page).getByRole('heading', { name: 'Бульон' })).toBeVisible()
+  await expect(page.getByText('Linked from')).toHaveCount(0)
 })
 
 test('create, rename and delete a note', async ({ page }, info) => {

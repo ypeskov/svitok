@@ -15,7 +15,7 @@ Obsidian's resolution rules, embedded notes, `%%comments%%` (hidden in
 the reading view, dimmed in the editor), `#tags` and the `tags` property
 as links that search for the tag, `==highlights==`, footnotes, foldable
 callouts, image sizes (`|100`, `|100x145`), tables that keep short values
-on one line and turn into cards on a narrow page, backlinks, full-text search,
+on one line and turn into cards on a narrow page, full-text search,
 quick switcher (Ctrl+K); tabs for several open notes ("+", Ctrl-click, kept
 per device; each remembers its place and its view, so one note can be
 read in one tab and edited in another); clickable checkboxes (a checked item moves to the
@@ -252,7 +252,7 @@ are not checked.
 | `POST /api/mkdir` `{path}` | Create a folder |
 | `GET /api/raw?path=` | A file's bytes, for images and downloads (sandboxed). The page adds `v=`, which the server ignores: a new address for a changed file |
 | `GET /api/search?q=` | Full-text search |
-| `GET /api/backlinks?path=` | Wikilinks pointing at a file name (not those inside `%%comments%%`) |
+| `GET /api/backlinks?path=` | Wikilinks pointing at a file name (not those inside `%%comments%%`). The page does not show them at present |
 | `GET /api/events` | Server-Sent Events: `change`, `late-conflict`, `push-state`; `session-ended` just before the stream closes because its session ended |
 | `GET /api/push-state?path=` | Whether the note's last saved version has reached the cloud (`pending`, `done`, `deferred`, `failed`; empty when unknown or push is off) |
 

@@ -8,7 +8,7 @@ function render(text: string, open: string[] = []): HTMLElement {
     resolve: () => null,
     noteHref: (p) => '/v/' + p,
     rawHref: (p) => '/api/raw?path=' + p,
-    labels: { properties: 'Properties', embedded: 'Embedded:' },
+    labels: { embedded: 'Embedded:' },
     fold: { open: new Set(open), label: (n) => `Checked: ${n}` },
   })
   return box
@@ -111,7 +111,7 @@ describe('folding of checked tasks', () => {
       resolve: () => null,
       noteHref: (p) => p,
       rawHref: (p) => p,
-      labels: { properties: '', embedded: '' },
+      labels: { embedded: '' },
       fold: { open: new Set(), label: () => '<img src=x onerror=1>' },
     })
     expect(box.querySelector('img')).toBeNull()
@@ -121,7 +121,7 @@ describe('folding of checked tasks', () => {
   })
 
   it('without the option nothing is folded, as in an embedded note', () => {
-    const html = renderMarkdown('- [ ] a\n- [x] b\n', { resolve: () => null, noteHref: (p) => p, rawHref: (p) => p, labels: { properties: '', embedded: '' } })
+    const html = renderMarkdown('- [ ] a\n- [x] b\n', { resolve: () => null, noteHref: (p) => p, rawHref: (p) => p, labels: { embedded: '' } })
     expect(html).not.toContain('task-fold')
   })
 })

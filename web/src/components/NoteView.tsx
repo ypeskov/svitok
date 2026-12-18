@@ -12,7 +12,6 @@ import { createNote, errorText, promptDelete, promptRename } from '../ops'
 import { navigate, noteHref, setLeaveGuard } from '../route'
 import { modeOf, useStore, type Mode } from '../store'
 import { recall, remember } from '../tabView'
-import { Backlinks } from './Backlinks'
 import { ConflictView } from './ConflictView'
 import { Editor } from './Editor'
 import { IconMenu, IconMore, IconWidth } from './Icons'
@@ -474,7 +473,6 @@ function Loaded({ ctrl, session, path, heading, wide, md, view, onView, mode: st
         }}
       >
         <Preview ctrl={ctrl} path={path} text={s.text} heading={heading} canEdit={md} />
-        <Backlinks path={path} />
       </div>
     )
     body = (
